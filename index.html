@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的个人博客</title>
+    <style>
+        /* 全局样式重置 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft YaHei", sans-serif;
+        }
+
+        /* 页面整体样式 */
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* 导航栏样式 */
+        nav {
+            background-color: #2c3e50;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            transition: background-color 0.3s ease;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+            height: 60px;
+        }
+
+        .logo {
+            color: white;
+            font-size: 24px;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 30px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 16px;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: #3498db;
+        }
+
+        /* 内容容器 */
+        .container {
+            max-width: 1200px;
+            margin: 80px auto 0;
+            padding: 0 20px;
+        }
+
+        /* 个人信息区域 */
+        .profile {
+            display: flex;
+            align-items: center;
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+        }
+
+        .profile-img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-right: 30px;
+            border: 5px solid #f0f0f0;
+        }
+
+        .profile-info h2 {
+            font-size: 32px;
+            margin-bottom: 10px;
+            color: #2c3e50;
+        }
+
+        .profile-info p {
+            font-size: 18px;
+            color: #666;
+            margin-bottom: 10px;
+        }
+
+        .profile-tags {
+            display: flex;
+            flex-wrap: wrap;
+            margin-top: 15px;
+        }
+
+        .profile-tag {
+            background-color: #3498db;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 14px;
+            margin-right: 10px;
+            margin-bottom: 10px;
+        }
+
+        /* 博客列表区域 */
+        .blog-section {
+            margin-bottom: 40px;
+        }
+
+        .section-title {
+            font-size: 28px;
+            margin-bottom: 20px;
+            color: #2c3e50;
+            border-left: 5px solid #3498db;
+            padding-left: 15px;
+        }
+
+        .blog-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 20px;
+        }
+
+        .blog-card {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            transition: transform 0.3s ease;
+        }
+
+        .blog-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .blog-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .blog-content {
+            padding: 20px;
+        }
+
+        .blog-title {
+            font-size: 20px;
+            margin-bottom: 10px;
+            color: #2c3e50;
+        }
+
+        .blog-excerpt {
+            color: #666;
+            margin-bottom: 15px;
+            height: 80px;
+            overflow: hidden;
+        }
+
+        .blog-meta {
+            display: flex;
+            justify-content: space-between;
+            color: #999;
+            font-size: 14px;
+        }
+
+        .blog-btn {
+            display: inline-block;
+            background-color: #3498db;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 5px;
+            text-decoration: none;
+            margin-top: 10px;
+            transition: background-color 0.3s ease;
+        }
+
+        .blog-btn:hover {
+            background-color: #2980b9;
+        }
+
+        /* 留言板区域 */
+        .message-section {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            margin-bottom: 40px;
+        }
+
+        .message-form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .message-form input,
+        .message-form textarea {
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+            width: 100%;
+        }
+
+        .message-form textarea {
+            height: 120px;
+            resize: none;
+        }
+
+        .message-btn {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            width: 120px;
+        }
+
+        .message-btn:hover {
+            background-color: #2980b9;
+        }
+
+        .message-list {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .message-item {
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .message-name {
+            font-weight: bold;
+            margin-bottom: 5px;
+            color: #2c3e50;
+        }
+
+        .message-content {
+            color: #666;
+        }
+
+        /* 回到顶部按钮 */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: #3498db;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            pointer-events: none;
+        }
+
+        .back-to-top.show {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        /* 页脚样式 */
+        footer {
+            background-color: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 20px 0;
+            margin-top: 40px;
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .profile {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .profile-img {
+                margin-right: 0;
+                margin-bottom: 20px;
+            }
+
+            .blog-list {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-container {
+                flex-direction: column;
+                height: auto;
+                padding: 15px 20px;
+            }
+
+            .nav-links {
+                margin-top: 15px;
+                justify-content: center;
+            }
+
+            .nav-links li {
+                margin-left: 15px;
+                margin-right: 15px;
+            }
+
+            .container {
+                margin-top: 120px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav id="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">我的博客</a>
+            <ul class="nav-links">
+                <li><a href="#home">首页</a></li>
+                <li><a href="#blog">博客</a></li>
+                <li><a href="#message">留言板</a></li>
+                <li><a href="#about">关于我</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- 主要内容 -->
+    <div class="container">
+        <!-- 个人信息区域 -->
+        <section id="home" class="profile">
+            <img src="https://picsum.photos/200/200" alt="个人头像" class="profile-img">
+            <div class="profile-info">
+                <h2>张恒</h2>
+                <p>一名热爱编程的前端开发者</p>
+                <p>专注于 HTML/CSS/JavaScript、Vue、React 技术栈</p>
+                <p>|班级：23级数据科学与大数据技术1班    学号：23170401038</p>
+                <div class="profile-tags">
+                    <span class="profile-tag">前端开发</span>
+                    <span class="profile-tag">JavaScript</span>
+                    <span class="profile-tag">Vue</span>
+                    <span class="profile-tag">React</span>
+                    <span class="profile-tag">博客写作</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 博客列表区域 -->
+        <section id="blog" class="blog-section">
+            <h2 class="section-title">我的博客</h2>
+            <div class="blog-list" id="blogList">
+                <!-- 博客卡片由JavaScript动态生成 -->
+            </div>
+        </section>
+
+        <!-- 留言板区域 -->
+        <section id="message" class="message-section">
+            <h2 class="section-title">留言板</h2>
+            <form class="message-form" id="messageForm">
+                <input type="text" id="nameInput" placeholder="请输入你的名字" required>
+                <textarea id="contentInput" placeholder="请输入你的留言内容" required></textarea>
+                <button type="submit" class="message-btn">提交留言</button>
+            </form>
+            <div class="message-list" id="messageList">
+                <!-- 留言内容由JavaScript动态生成 -->
+            </div>
+        </section>
+    </div>
+
+    <!-- 回到顶部按钮 -->
+    <div class="back-to-top" id="backToTop">↑</div>
+
+    <!-- 页脚 -->
+    <footer id="about">
+        <p>© 2025 张恒的个人博客</p>
+    </footer>
+
+    <script>
+        // 模拟博客数据
+        const blogData = [
+            {
+                id: 1,
+                title: "JavaScript入门到精通",
+                excerpt: "本文将从基础的变量、数据类型开始，逐步讲解JavaScript的核心概念，包括函数、对象、数组、异步编程等内容，帮助新手快速掌握JavaScript。",
+                img: "https://picsum.photos/600/400?random=1",
+                date: "2025-12-15",
+                author: "张恒"
+            },
+            {
+                id: 2,
+                title: "CSS Flex布局实战",
+                excerpt: "Flex布局是CSS中非常强大的布局方式，本文通过多个实战案例，讲解Flex布局的常用属性和使用技巧，让你轻松实现各种复杂布局。",
+                img: "https://picsum.photos/600/400?random=2",
+                date: "2025-12-15",
+                author: "张恒"
+            },
+            {
+                id: 3,
+                title: "HTML5语义化标签的使用",
+                excerpt: "HTML5引入了大量语义化标签，如header、nav、section、article等，本文将详细讲解这些标签的含义和使用场景，提升网页的可访问性和SEO。",
+                img: "https://picsum.photos/600/400?random=3",
+                date: "2025-12-15",
+                author: "张恒"
+            },
+            {
+                id: 4,
+                title: "前端性能优化技巧",
+                excerpt: "前端性能优化是提升用户体验的关键，本文总结了多个实用的性能优化技巧，包括资源加载优化、渲染优化、代码优化等方面。",
+                img: "https://picsum.photos/600/400?random=4",
+                date: "2025-12-15",
+                author: "张恒"
+            }
+        ];
+
+        // 模拟留言数据
+        let messageData = [
+            {
+                name: "李四",
+                content: "博主的文章写得非常好，收获很大！"
+            },
+            {
+                name: "王五",
+                content: "请问博主什么时候更新Vue相关的文章呀？"
+            }
+        ];
+
+        // 渲染博客列表
+        function renderBlogList() {
+            const blogList = document.getElementById("blogList");
+            blogList.innerHTML = "";
+            blogData.forEach(blog => {
+                const blogCard = document.createElement("div");
+                blogCard.className = "blog-card";
+                blogCard.innerHTML = `
+                    <img src="${blog.img}" alt="${blog.title}" class="blog-img">
+                    <div class="blog-content">
+                        <h3 class="blog-title">${blog.title}</h3>
+                        <p class="blog-excerpt" id="excerpt-${blog.id}">${blog.excerpt}</p>
+                        <div class="blog-meta">
+                            <span>发布时间：${blog.date}</span>
+                            <span>作者：${blog.author}</span>
+                        </div>
+                        <a href="#" class="blog-btn" onclick="toggleExcerpt(${blog.id})">查看更多</a>
+                    </div>
+                `;
+                blogList.appendChild(blogCard);
+            });
+        }
+
+        // 展开/收起博客摘要
+        function toggleExcerpt(id) {
+            const excerpt = document.getElementById(`excerpt-${id}`);
+            const btn = event.target;
+            if (excerpt.style.height === "auto") {
+                excerpt.style.height = "80px";
+                btn.textContent = "查看更多";
+            } else {
+                excerpt.style.height = "auto";
+                btn.textContent = "收起";
+            }
+        }
+
+        // 渲染留言列表
+        function renderMessageList() {
+            const messageList = document.getElementById("messageList");
+            messageList.innerHTML = "";
+            messageData.forEach(message => {
+                const messageItem = document.createElement("div");
+                messageItem.className = "message-item";
+                messageItem.innerHTML = `
+                    <div class="message-name">${message.name}</div>
+                    <div class="message-content">${message.content}</div>
+                `;
+                messageList.appendChild(messageItem);
+            });
+        }
+
+        // 提交留言
+        document.getElementById("messageForm").addEventListener("submit", function(e) {
+            e.preventDefault();
+            const name = document.getElementById("nameInput").value;
+            const content = document.getElementById("contentInput").value;
+            if (name && content) {
+                messageData.push({ name, content });
+                renderMessageList();
+                // 清空输入框
+                document.getElementById("nameInput").value = "";
+                document.getElementById("contentInput").value = "";
+                alert("留言提交成功！");
+            }
+        });
+
+        // 导航栏滚动效果
+        window.addEventListener("scroll", function() {
+            const navbar = document.getElementById("navbar");
+            const backToTop = document.getElementById("backToTop");
+            if (window.scrollY > 50) {
+                navbar.style.backgroundColor = "#1a2530";
+                backToTop.classList.add("show");
+            } else {
+                navbar.style.backgroundColor = "#2c3e50";
+                backToTop.classList.remove("show");
+            }
+        });
+
+        // 回到顶部功能
+        document.getElementById("backToTop").addEventListener("click", function() {
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
+        });
+
+        // 页面加载时渲染数据
+        window.onload = function() {
+            renderBlogList();
+            renderMessageList();
+        };
+    </script>
+</body>
+</html>
